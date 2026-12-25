@@ -2,7 +2,7 @@
 # Install golang
 
 # Build Stage
-FROM golang:1.24-alpine3.22 AS builder
+FROM golang:1.27-alpine3.25 AS builder
 
 ENV WRK_DIR /app
 
@@ -20,21 +20,27 @@ COPY docker /app/docker
 #
 # Run Stage
 #
-FROM alpine:3.22
+FROM alpine:3.25
 
-LABEL org.opencontainers.image.authors="CZERTAINLY <support@czertainly.com>"
+LABEL org.opencontainers.image.authors="ILM <ilm@omnitrust.com>"
 
-# add non root user czertainly
-RUN addgroup --system --gid 10001 czertainly && adduser --system --home /opt/czertainly --uid 10001 --ingroup czertainly czertainly
+# Pick up Alpine security fixes published after the alpine:3.25 image was built.
+# A per-run value stops the build cache replaying an upgrade layer made before those fixes existed.
+ARG APK_UPGRADE_RUN
+RUN apk upgrade --no-cache
+
+# add non root user x509-compliance-provider
+RUN addgroup --system --gid 10001 x509-compliance-provider \
+    && adduser --system --home /opt/x509-compliance-provider --uid 10001 --ingroup x509-compliance-provider x509-compliance-provider
 
 COPY --from=builder /app/docker /
-COPY --from=builder /app /opt/czertainly
+COPY --from=builder /app /opt/x509-compliance-provider
 
-WORKDIR /opt/czertainly
+WORKDIR /opt/x509-compliance-provider
 
 ENV SERVER_PORT=8080
 ENV LOG_LEVEL=INFO
 
 USER 10001
 
-ENTRYPOINT ["/opt/czertainly/entry.sh"]
+ENTRYPOINT ["/opt/x509-compliance-provider/entry.sh"]

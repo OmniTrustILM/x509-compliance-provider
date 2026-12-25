@@ -1,8 +1,8 @@
 package rules
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
 	"context"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
 	"github.com/gorilla/mux"
 	"net/http"
 )

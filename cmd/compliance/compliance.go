@@ -1,8 +1,8 @@
 package compliance
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
 	"encoding/base64"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
 	"strings"
 
 	"go.uber.org/zap"

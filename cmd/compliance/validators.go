@@ -1,8 +1,8 @@
 package compliance
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/utils"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/utils"
 
 	"github.com/zmap/zcrypto/x509"
 )

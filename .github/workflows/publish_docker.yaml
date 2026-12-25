@@ -1,0 +1,28 @@
+name: Publish Docker image
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - '*'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-${{ github.ref }}-harbor
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: OmniTrustILM/.github/.github/workflows/containers-build-and-push.yml@main
+    secrets: inherit
+    with:
+      image: ilm/x509-compliance-provider
+      cache-scope: x509-compliance-provider
+      pre-build: none
+      build-args: |
+        APK_UPGRADE_RUN=${{ github.run_id }}-${{ github.run_attempt }}

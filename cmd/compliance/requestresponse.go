@@ -1,10 +1,10 @@
 package compliance
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
 	"context"
 	"encoding/json"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
 	"net/http"
 
 	"github.com/gorilla/mux"

@@ -3,7 +3,7 @@ package rules
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -23,12 +23,12 @@ func NewService(logger *zap.SugaredLogger, ruleFileName string, groupFileName st
 
 	ruleFilePath, _ := filepath.Abs(ruleFileName)
 	fmt.Println("Rule File Path: ", ruleFilePath)
-	rulesFile, _ := ioutil.ReadFile(ruleFilePath)
+	rulesFile, _ := os.ReadFile(ruleFilePath)
 	_ = json.Unmarshal(rulesFile, &rulesDefinitions)
 
 	groupFilePath, _ := filepath.Abs(groupFileName)
 	fmt.Println("Group File Path: ", groupFilePath)
-	groupsFile, _ := ioutil.ReadFile(groupFilePath)
+	groupsFile, _ := os.ReadFile(groupFilePath)
 	_ = json.Unmarshal(groupsFile, &groupDefinitions)
 
 	generateUuidToNameMap()

@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
 	"testing"
 )
 
