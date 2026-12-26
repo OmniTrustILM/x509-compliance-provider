@@ -181,11 +181,13 @@ jobs:
         with:
           # Project identity and the quality-gate wait are workflow-owned and
           # cannot be overridden by PR-controlled files.
+          # The dependency check runs only for branches of this repository.
           args: >
             -Dsonar.host.url=https://sonarcloud.io
             -Dsonar.projectKey=ilm_x509-compliance-provider
             -Dsonar.organization=ilm
             -Dsonar.qualitygate.wait=true
+            -Dsonar.sca.enabled=${{ env.HEAD_REPO == github.repository }}
             -Dsonar.scm.revision=${{ env.HEAD_SHA }}
             -Dsonar.pullrequest.key=${{ env.PR_NUMBER }}
             -Dsonar.pullrequest.branch=${{ env.PR_BRANCH }}
