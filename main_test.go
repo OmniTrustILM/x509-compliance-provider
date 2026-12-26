@@ -2,9 +2,12 @@ package main
 
 import (
 	"context"
+	"flag"
 	"github.com/OmniTrustILM/x509-compliance-provider/cmd"
+	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 
@@ -45,6 +48,32 @@ func TestServicesAreWired(t *testing.T) {
 		}
 		if !strings.Contains(recorder.Body.String(), want) {
 			t.Errorf("GET %s: the response does not contain %q", path, want)
+		}
+	}
+}
+
+func TestMainLogsTheStartAndReturnsWhenItCannotListen(t *testing.T) {
+	reader, writer, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stdout, args, flags, original := os.Stdout, os.Args, flag.CommandLine, config
+	t.Cleanup(func() { os.Stdout, os.Args, flag.CommandLine, config = stdout, args, flags, original })
+	os.Stdout, os.Args, flag.CommandLine = writer, args[:1], flag.NewFlagSet(args[0], flag.ContinueOnError)
+	config.Server.Port, config.Log.Level = "-1", "INFO"
+
+	main()
+
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	output, err := io.ReadAll(reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"Starting X.509 Compliance Provider", "invalid port"} {
+		if !strings.Contains(string(output), want) {
+			t.Errorf("the output does not contain %q:\n%s", want, output)
 		}
 	}
 }
