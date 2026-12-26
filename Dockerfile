@@ -27,11 +27,11 @@ LABEL org.opencontainers.image.authors="ILM <ilm@omnitrust.com>"
 # Pick up Alpine security fixes published after the alpine:3.25 image was built.
 # A per-run value stops the build cache replaying an upgrade layer made before those fixes existed.
 ARG APK_UPGRADE_RUN
-RUN apk upgrade --no-cache
-
-# add non root user x509-compliance-provider
-RUN addgroup --system --gid 10001 x509-compliance-provider \
-    && adduser --system --home /opt/x509-compliance-provider --uid 10001 --ingroup x509-compliance-provider x509-compliance-provider
+# The connector runs as the non root user x509-compliance-provider.
+RUN apk upgrade --no-cache \
+    && addgroup --system --gid 10001 x509-compliance-provider \
+    && adduser --system --home /opt/x509-compliance-provider --uid 10001 \
+        --ingroup x509-compliance-provider x509-compliance-provider
 
 COPY --from=builder /app/docker /
 COPY --from=builder /app /opt/x509-compliance-provider

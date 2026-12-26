@@ -19,7 +19,7 @@ var groupDefinitions []GroupDefinition
 var uuidToRuleMap = map[string]RuleDefinition{}
 var nameToUuidMap = map[string]string{}
 
-func NewService(logger *zap.SugaredLogger, ruleFileName string, groupFileName string) Service {
+func NewService(logger *zap.SugaredLogger, ruleFileName, groupFileName string) Service {
 
 	ruleFilePath, _ := filepath.Abs(ruleFileName)
 	fmt.Println("Rule File Path: ", ruleFilePath)

@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
 	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
-	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -101,20 +100,22 @@ func TestZlintRuleResults(t *testing.T) {
 					t.Errorf("%s: got UUID %q, want %q", rule.Name, rule.UUID, names[rule.Name])
 				}
 			}
-			if maps.Equal(got, wantStatus) {
-				return
-			}
-			for name, status := range wantStatus {
-				if got[name] != status {
-					t.Errorf("%s: got %q, want %q", name, got[name], status)
-				}
-			}
-			for name := range got {
-				if _, known := wantStatus[name]; !known {
-					t.Errorf("unexpected rule %s in the response", name)
-				}
-			}
+			compareStatuses(t, got, wantStatus)
 		})
+	}
+}
+
+func compareStatuses(t *testing.T, got, want map[string]rules.RuleStatus) {
+	t.Helper()
+	for name, status := range want {
+		if got[name] != status {
+			t.Errorf("%s: got %q, want %q", name, got[name], status)
+		}
+	}
+	for name := range got {
+		if _, known := want[name]; !known {
+			t.Errorf("unexpected rule %s in the response", name)
+		}
 	}
 }
 

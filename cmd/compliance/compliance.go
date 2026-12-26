@@ -152,6 +152,6 @@ func (s service) evaluateCustomRule(certificate *x509.Certificate, requestRule R
 	return compliant
 }
 
-func (s service) frameErrorValidation(uuid string, name string, status rules.RuleStatus) (response ResponseRules) {
+func (s service) frameErrorValidation(uuid, name string, status rules.RuleStatus) (response ResponseRules) {
 	return ReturnRuleFramer(uuid, name, status)
 }

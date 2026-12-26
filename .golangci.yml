@@ -1,0 +1,8 @@
+version: "2"
+
+output:
+  formats:
+    text:
+      path: stdout
+    checkstyle:
+      path: golangci-lint-report.xml
