@@ -1,13 +1,13 @@
 package compliance
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/utils"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/utils"
 
 	"github.com/zmap/zcrypto/x509"
 )
 
-func ReturnRuleFramer(uuid string, name string, status rules.RuleStatus) (response ResponseRules) {
+func ReturnRuleFramer(uuid, name string, status rules.RuleStatus) (response ResponseRules) {
 	return ResponseRules{UUID: uuid, Name: name, Status: status}
 }
 

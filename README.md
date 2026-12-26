@@ -1,6 +1,6 @@
-# CZERTAINLY X509 Compliance Provider
+# X509 Compliance Provider
 
-> This repository is part of the commercial open-source project CZERTAINLY, but the connector is available under subscription. You can find more information about the project at [CZERTAINLY](https://github.com/CZERTAINLY/CZERTAINLY) repository, including the contribution guide.
+> This repository is part of the commercial open-source project ILM, but the connector is available under subscription. You can find more information about the project at the [ILM](https://github.com/OmniTrustILM/ilm) repository, including the contribution guide.
 
 X509 Compliance `Connector` is the implementation of the following `Function Groups` and `Kinds`:
 
@@ -8,7 +8,7 @@ X509 Compliance `Connector` is the implementation of the following `Function Gro
 |-----------------------|--------|
 | `Compliance Provider` | `x509` |
 
-X509 Compliance Provider is the implementation of compliance check and management for x509 certificates that are managed by CZERTAINLY. This `Connector` performs compliance check for the certificates of type x509. List of items to be considered to determine the compliance of a certificate is administrated by the rules and groups.
+X509 Compliance Provider is the implementation of compliance check and management for x509 certificates that are managed by ILM. This `Connector` performs compliance check for the certificates of type x509. List of items to be considered to determine the compliance of a certificate is administrated by the rules and groups.
 
 ### Rules
 
@@ -31,17 +31,17 @@ Compliance of the certificate is calculated by the use of `Compliance Profiles`.
 
 X509 Compliance Provider consumes ZLint for some rules and groups. To know more about ZLint, refer to [ZLint](https://github.com/zmap/zlint)
 
-To know more about the `Core`, refer to [CZERTAINLY Core](https://github.com/CZERTAINLY/CZERTAINLY-Core)
+To know more about the `Core`, refer to [Core](https://github.com/OmniTrustILM/core)
 
 ## Interfaces
 
-X509 Compliance `Connector` implements `Compliance Provider` interfaces. To learn more about the interfaces and end points, refer to the [CZERTAINLY Interfaces](https://github.com/CZERTAINLY/CZERTAINLY-Interfaces).
+X509 Compliance `Connector` implements `Compliance Provider` interfaces. To learn more about the interfaces and end points, refer to the [Interfaces](https://github.com/OmniTrustILM/interfaces).
 
-For more information, please refer to the [CZERTAINLY documentation](https://docs.czertainly.com).
+For more information, please refer to the [documentation](https://docs.otilm.com).
 
 ## Docker container
 
-X509 Compliance `Connector` is provided as a Docker container. Use the `docker.io/czertainly/czertainly-x509-compliance-provider:tagname` to pull the required image from the repository. It can be configured using the following environment variables:
+X509 Compliance `Connector` is provided as a Docker container. Use the `hub.omnitrustregistry.com/ilm/x509-compliance-provider:tagname` to pull the required image from the repository. It can be configured using the following environment variables:
 
 | Variable      | Description                       | Required                                      | Default value |
 |---------------|-----------------------------------|-----------------------------------------------|---------------|

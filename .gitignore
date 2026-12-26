@@ -33,3 +33,7 @@ build/
 .vscode/
 
 .DS_Store
+
+### Reports ###
+coverage.out
+golangci-lint-report.xml

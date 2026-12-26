@@ -1,13 +1,13 @@
 package cmd
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/compliance"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/health"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/info"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/utils"
 	"context"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/compliance"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/health"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/info"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/utils"
 	"net/http"
 
 	httptransport "github.com/go-kit/kit/transport/http"

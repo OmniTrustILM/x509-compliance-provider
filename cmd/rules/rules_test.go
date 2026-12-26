@@ -47,7 +47,7 @@ func TestService_GetRules(t *testing.T) {
 	}
 	got := len(rules)
 	if got <= 0 {
-		t.Errorf("Number of Rules: got %q", got)
+		t.Errorf("Number of Rules: got %d", got)
 	}
 }
 

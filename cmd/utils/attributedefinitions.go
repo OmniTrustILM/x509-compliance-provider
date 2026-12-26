@@ -1,6 +1,6 @@
 package utils
 
-import "CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
+import "github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
 
 // GetAttributeValue returns the value of the attribute with the given name.
 func GetAttributeValue(attributeName string, attributes []attributes.Attributes, returnSingleEntry bool) (value interface{}) {

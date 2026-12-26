@@ -1,16 +1,16 @@
 package main
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/attributes"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/compliance"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/health"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/info"
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
 	"context"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/attributes"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/compliance"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/health"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/info"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
 	"net/http"
 	"os"
 	"os/signal"
@@ -80,7 +80,7 @@ func main() {
 			logger.Error("Error syncing logger", zap.Error(err))
 		}
 	}(logger)
-	logger.Info("Starting CZERTAINLY-X509-Compliance-Provider", zap.String("version", version))
+	logger.Info("Starting X.509 Compliance Provider", zap.String("version", version))
 	logger.WithOptions()
 	defer func(logger *zap.Logger) {
 		err := logger.Sync()

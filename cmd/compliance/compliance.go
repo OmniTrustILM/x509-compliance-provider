@@ -1,8 +1,8 @@
 package compliance
 
 import (
-	"CZERTAINLY-X509-Compliance-Provider/cmd/rules"
 	"encoding/base64"
+	"github.com/OmniTrustILM/x509-compliance-provider/cmd/rules"
 	"strings"
 
 	"go.uber.org/zap"
@@ -152,6 +152,6 @@ func (s service) evaluateCustomRule(certificate *x509.Certificate, requestRule R
 	return compliant
 }
 
-func (s service) frameErrorValidation(uuid string, name string, status rules.RuleStatus) (response ResponseRules) {
+func (s service) frameErrorValidation(uuid, name string, status rules.RuleStatus) (response ResponseRules) {
 	return ReturnRuleFramer(uuid, name, status)
 }
