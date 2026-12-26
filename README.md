@@ -41,9 +41,14 @@ For more information, please refer to the [documentation](https://docs.otilm.com
 
 ## Docker container
 
-X509 Compliance `Connector` is provided as a Docker container. Use the `hub.omnitrustregistry.com/ilm/x509-compliance-provider:tagname` to pull the required image from the repository. It can be configured using the following environment variables:
+X509 Compliance `Connector` is provided as a Docker container. Use the `hub.omnitrustregistry.com/ilm/x509-compliance-provider:tagname` to pull the required image from the repository. The [configuration reference](docs/site/deployment/configuration.md) lists its environment variables.
 
-| Variable      | Description                       | Required                                      | Default value |
-|---------------|-----------------------------------|-----------------------------------------------|---------------|
-| `SERVER_PORT` | Port where the service is exposed | ![](https://img.shields.io/badge/-NO-red.svg) | `8080`        |
-| `LOG_LEVEL`   | Logging level for the service     | ![](https://img.shields.io/badge/-NO-red.svg) | `INFO`        |
+## Documentation and deployment
+
+| Path | Contents |
+|---|---|
+| [`docs/site`](docs/site/overview.md) | User documentation: overview, deployment, integration guide, rules, operation and troubleshooting |
+| [`docs/postman`](docs/postman/README.md) | Postman collection to try the API of a locally running connector |
+| [`deploy/charts/x509-compliance-provider`](deploy/charts/x509-compliance-provider/README.md) | Helm chart |
+| [`deploy/operator`](deploy/operator/README.md) | `Connector` resource for the ILM operator |
+| [`connector.yaml`](connector.yaml) | Connector descriptor |
