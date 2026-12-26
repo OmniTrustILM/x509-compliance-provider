@@ -23,7 +23,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-var version = "1.3.1"
+var version = "1.4.0-develop"
 
 // Config is the configuration of the server read from yaml or environment variables
 type Config struct {

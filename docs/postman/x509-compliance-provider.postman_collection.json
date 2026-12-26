@@ -1,0 +1,372 @@
+{
+  "info": {
+    "name": "X.509 Compliance Provider",
+    "description": "Requests to try the API of a locally running connector. README.md next to this file explains the setup.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Connector",
+      "item": [
+        {
+          "name": "Supported functions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('compliance provider with the kind x509', () => pm.expect(body[0]).to.deep.include({ functionGroupCode: 'complianceProvider', kinds: ['x509'] }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{connectorUrl}}/v1",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('status ok', () => pm.expect(body.status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/health",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rules and groups",
+      "item": [
+        {
+          "name": "All rules",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('has rules', () => pm.expect(body).to.be.an(\"array\").that.is.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/rules",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "rules"
+              ]
+            }
+          }
+        },
+        {
+          "name": "All groups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('has groups', () => pm.expect(body).to.be.an(\"array\").that.is.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/groups",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "groups"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rules of the group RFC 5280",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('all rules are of the group', () => pm.expect(body.every(r => r.groupUuid === '523513dc-ddb2-11ec-9d64-0242ac120002')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/groups/523513dc-ddb2-11ec-9d64-0242ac120002",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "groups",
+                "523513dc-ddb2-11ec-9d64-0242ac120002"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check a certificate",
+      "item": [
+        {
+          "name": "Key of at least 2048 bits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('status ok', () => pm.expect(body.status).to.eql('ok'));",
+                  "pm.test('cus_key_length is ok', () => pm.expect(body.rules.find(r => r.name === 'cus_key_length').status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/compliance",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "compliance"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificate\": \"{{certificate}}\",\n  \"rules\": [\n    {\n      \"uuid\": \"7ed00480-e706-11ec-8fea-0242ac120002\",\n      \"attributes\": [\n        {\n          \"name\": \"condition\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"Greater\",\n              \"data\": \"Greater\"\n            }\n          ]\n        },\n        {\n          \"name\": \"length\",\n          \"contentType\": \"integer\",\n          \"content\": [\n            {\n              \"reference\": \"2048\",\n              \"data\": 2048\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Key of at least 3072 bits",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('status nok', () => pm.expect(body.status).to.eql('nok'));",
+                  "pm.test('cus_key_length is nok', () => pm.expect(body.rules.find(r => r.name === 'cus_key_length').status).to.eql('nok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/compliance",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "compliance"
+              ]
+            },
+            "description": "The certificate of the environment has a key of 2048 bits, so the rule fails.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificate\": \"{{certificate}}\",\n  \"rules\": [\n    {\n      \"uuid\": \"7ed00480-e706-11ec-8fea-0242ac120002\",\n      \"attributes\": [\n        {\n          \"name\": \"condition\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"Greater\",\n              \"data\": \"Greater\"\n            }\n          ]\n        },\n        {\n          \"name\": \"length\",\n          \"contentType\": \"integer\",\n          \"content\": [\n            {\n              \"reference\": \"3072\",\n              \"data\": 3072\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Key and signature algorithm",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('status ok', () => pm.expect(body.status).to.eql('ok'));",
+                  "pm.test('cus_public_key_algorithm is ok', () => pm.expect(body.rules.find(r => r.name === 'cus_public_key_algorithm').status).to.eql('ok'));",
+                  "pm.test('cus_signature_algorithm is ok', () => pm.expect(body.rules.find(r => r.name === 'cus_signature_algorithm').status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/compliance",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "compliance"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificate\": \"{{certificate}}\",\n  \"rules\": [\n    {\n      \"uuid\": \"6dcf0d44-ddc3-11ec-9d64-0242ac120002\",\n      \"attributes\": [\n        {\n          \"name\": \"condition\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"Equals\",\n              \"data\": \"Equals\"\n            }\n          ]\n        },\n        {\n          \"name\": \"algorithm\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"RSA\",\n              \"data\": \"RSA\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"uuid\": \"b44d3ba2-e65a-11ec-8fea-0242ac120002\",\n      \"attributes\": [\n        {\n          \"name\": \"condition\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"Equals\",\n              \"data\": \"Equals\"\n            }\n          ]\n        },\n        {\n          \"name\": \"algorithm\",\n          \"contentType\": \"string\",\n          \"content\": [\n            {\n              \"reference\": \"SHA256WITHRSA\",\n              \"data\": \"SHA256WITHRSA\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rules of ZLint",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('status nok', () => pm.expect(body.status).to.eql('nok'));",
+                  "pm.test('e_ca_key_usage_missing is nok', () => pm.expect(body.rules.find(r => r.name === 'e_ca_key_usage_missing').status).to.eql('nok'));",
+                  "pm.test('e_basic_constraints_not_critical is ok', () => pm.expect(body.rules.find(r => r.name === 'e_basic_constraints_not_critical').status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{connectorUrl}}/v1/complianceProvider/x509/compliance",
+              "host": [
+                "{{connectorUrl}}"
+              ],
+              "path": [
+                "v1",
+                "complianceProvider",
+                "x509",
+                "compliance"
+              ]
+            },
+            "description": "The certificate of the environment is a CA certificate without a key usage, so one rule fails.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certificate\": \"{{certificate}}\",\n  \"rules\": [\n    {\n      \"uuid\": \"40f084d5-ddc1-11ec-8e3c-34cff65c6ee3\"\n    },\n    {\n      \"uuid\": \"40f084cd-ddc1-11ec-82b0-34cff65c6ee3\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

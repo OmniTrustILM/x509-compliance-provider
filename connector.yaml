@@ -1,0 +1,71 @@
+apiVersion: catalog.otilm.com/v1
+kind: Connector
+metadata:
+  id: x509-compliance-provider
+  name: X.509 Compliance Provider
+  description: Checks X.509 certificates against the rules of public standards and policies, such as the CA/Browser Forum requirements and RFC 5280, and against your own requirements for algorithms and key sizes.
+  vendor: OmniTrust
+  license: Apache-2.0
+  owner: { team: OmniTrustILM/connectors }
+  support: official
+  keywords: [compliance, certificate, x509, zlint, rfc5280, cabforum]
+  lifecycle: active
+  repository: https://github.com/OmniTrustILM/x509-compliance-provider
+spec:
+  capabilities:
+    v1:
+      functionGroups:
+        - code: complianceProvider
+          kinds:
+            - x509
+  compatibility:
+    platform: "^2.20.0"
+    operator: "^1.1.0"
+    architectures: [amd64, arm64]
+  registration:
+    defaultName: X509-Compliance-Provider
+    authTypes: [none]
+  requirements:
+    database: false
+  operations:
+    multipleReplicas: true
+    rollout: rolling
+    upgrade: unattended
+  sizing:
+    basis: estimated
+    replicas: { minimum: 1, highAvailability: 2 }
+    containers:
+      - name: connector
+        requests: { cpu: 30m, memory: 40M }
+    scalesWith: Number of certificates checked at the same time
+    notes: "Estimated, not measured under a long load. The connector stores no data."
+  docs: { path: docs/site }
+  deployment:
+    kubernetes:
+      image: hub.omnitrustregistry.com/ilm/x509-compliance-provider
+      chart:
+        name: x509-compliance-provider
+        path: deploy/charts/x509-compliance-provider
+      operator:
+        manifest: deploy/operator/x509-compliance-provider.connector.yaml
+      port: 8080
+      parameters:
+        - name: LOG_LEVEL
+          title: Log level
+          description: Verbosity of the log. INFO writes the complete certificates and one line for each checked rule. With an unknown value, the connector does not start.
+          type: enum
+          default: INFO
+          allowedValues: [DEBUG, INFO, WARN, ERROR, PANIC, FATAL]
+          required: false
+          secret: false
+          advanced: false
+          bind: { env: LOG_LEVEL }
+        - name: SERVER_PORT
+          title: Listen port
+          description: Port the connector listens on. Keep it equal to the Service port.
+          type: integer
+          default: 8080
+          required: false
+          secret: false
+          advanced: true
+          bind: { env: SERVER_PORT }
