@@ -49,7 +49,7 @@ jobs:
               num:    /^[0-9]+$/,
               sha:    /^[0-9a-f]{40}$/,
               repo:   /^[A-Za-z0-9_.][A-Za-z0-9_.-]*\/[A-Za-z0-9_.][A-Za-z0-9_.-]*$/,
-              branch: /^[A-Za-z0-9_.][A-Za-z0-9_.\/-]*$/,
+              branch: /^[A-Za-z0-9_.][A-Za-z0-9_.+\/-]*$/,
             };
             const inp = {
               prNumber:   process.env.IN_PR_NUMBER,
