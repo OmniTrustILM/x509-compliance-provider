@@ -5,7 +5,7 @@
 This [Helm](https://helm.sh/) chart installs the X.509 Compliance Provider. [Deploy with Helm](../../../docs/site/deployment/helm.md) shows the complete procedure.
 
 ## Prerequisites
-- Kubernetes 1.19+
+- Kubernetes 1.19+, or 1.21+ with `podDisruptionBudget.enabled`
 - Helm 3.8.0+
 
 ## Using this Chart
@@ -34,6 +34,8 @@ Now edit the `values.yaml` according to your desired state, see [Configurable pa
 
 **Install**
 
+The connector does not authenticate its callers, and the chart creates a NetworkPolicy only if you enable it. [Restrict the network access](../../../docs/site/deployment/helm.md#1-restrict-network-access) before you install it.
+
 For the basic installation, run:
 ```bash
 helm install --namespace ilm --version <version> -f values.yaml ilm-x509-compliance-provider oci://hub.omnitrustregistry.com/ilm-helm/x509-compliance-provider
@@ -55,6 +57,11 @@ For upgrading the installation, update your configuration and run:
 ```bash
 helm upgrade --namespace ilm --version <version> -f values.yaml ilm-x509-compliance-provider oci://hub.omnitrustregistry.com/ilm-helm/x509-compliance-provider
 ```
+
+> **Note**
+> If the same pull secret is in `global.image.pullSecrets` and in `image.pullSecrets`, the first upgrade from version 1.3 or older can remove it from the Deployment. See [Upgrade from 2.1.0 or older](https://github.com/OmniTrustILM/helm-common#upgrade-from-210-or-older).
+>
+> The same can happen to an environment variable that is defined twice: in `global.additionalEnv.variables` and in `additionalEnv.variables`, or in one of them and by the chart itself, such as `LOG_LEVEL`. To keep it, run this upgrade with Helm 4 and `--server-side=true`, or run the same upgrade twice.
 
 ### Uninstall
 
@@ -96,6 +103,7 @@ The following values may be configured:
 | nameOverride                                 | `x509-compliance-provider`                            | Override for the chart name. Used as the `app.kubernetes.io/name` selector label value and as input to the fullname helper. Pinned to keep selectors stable across chart renames; changing this requires manual cleanup of existing Deployments. |
 | fullnameOverride                             | `""`                                                  | Override for the fully qualified app name.                                                                             |
 | replicaCount                                 | `1`                                   | Number of replicas for the application                                                                                 |
+| strategy                                     | `{}`                                  | Update strategy of the Deployment; empty keeps the rolling update of Kubernetes. To change an installed release to `type: Recreate` with Helm 4, run the upgrade with `--server-side=false` |
 | image.registry                               | `hub.omnitrustregistry.com`                           | Docker registry name for the image                                                                                     |
 | image.repository                             | `ilm`                          | Docker image repository name                                                                                           |
 | image.name                                   | `x509-compliance-provider` | Docker image name                                                                                                      |
@@ -108,6 +116,8 @@ The following values may be configured:
 | image.securityContext.runAsNonRoot           | `true`                                | Run the container as non-root user                                                                                     |
 | image.securityContext.readOnlyRootFilesystem | `true`                                | Run the container with read-only root filesystem                                                                       |
 | image.resources                              | `{}`                                  | The resources for the container                                                                                        |
+| commonLabels                                 | `{}`                                  | Labels for every object of the chart and for the pod |
+| commonAnnotations                            | `{}`                                  | Annotations for every object of the chart and for the pod |
 | podLabels                                    | `{}`                                  | Labels to be added to the pod                                                                                          |
 | podAnnotations                               | `{}`                                  | Annotations to be added to the pod                                                                                     |
 | podSecurityContext                           | `{}`                                  | Pod security context                                                                                                   |
@@ -117,6 +127,38 @@ The following values may be configured:
 | serviceAccount.create                        | `true`                                | Specifies whether a service account should be created                                                                  |
 | serviceAccount.annotations                   | `{}`                                  | Annotations to add to the service account                                                                              |
 | serviceAccount.name                          | `"x509-compliance-provider-sa"`       | The name of the service account to use. If not set and create is true, a name is generated using the fullname template |
+| nodeSelector                                 | `{}`                                  | Node labels for the pod |
+| tolerations                                  | `[]`                                  | Tolerations of the pod |
+| affinity                                     | `{}`                                  | Affinity of the pod |
+
+#### Network, availability and metrics parameters
+
+| Parameter                          | Default value   | Description                                                                                                |
+|------------------------------------|-----------------|------------------------------------------------------------------------------------------------------------|
+| networkPolicy.enabled              | `false`         | Create a NetworkPolicy for the connector                                                                   |
+| networkPolicy.ingress              | `[]`            | Sources that are always admitted; empty admits all pods in the namespace of the release                    |
+| networkPolicy.ingressFrom          | `[]`            | Further sources, as NetworkPolicy peers                                                                    |
+| networkPolicy.egress               | `null`          | List of egress rules; `null` leaves outbound traffic unrestricted, and an empty list blocks all of it      |
+| podDisruptionBudget.enabled        | `false`         | Create a PodDisruptionBudget                                                                               |
+| podDisruptionBudget.minAvailable   | `""`            | Pods that must stay available; without this value and `maxUnavailable` it is 1                             |
+| podDisruptionBudget.maxUnavailable | `""`            | Pods that may be unavailable; ignored when `minAvailable` is set                                           |
+| metrics.enabled                    | `false`         | Allow the ServiceMonitor. The connector has no metrics yet, so keep it off                                  |
+| metrics.path                       | `"/v1/metrics"` | Path of the metrics                                                                                        |
+| metrics.serviceMonitor.enabled     | `false`         | Create a ServiceMonitor; needs the Prometheus Operator and `metrics.enabled`                               |
+| metrics.serviceMonitor.interval    | `""`            | Scrape interval; empty keeps the one of Prometheus                                                         |
+| metrics.serviceMonitor.labels      | `{}`            | Labels of the ServiceMonitor                                                                               |
+
+#### Registration parameters
+
+A Job registers the connector in the platform after each installation and upgrade. It runs only if `registration` is set and the number of replicas is not 0. A failed registration does not fail the release; the log of the Job shows the reason. [Register the connector](../../../docs/site/deployment/helm.md#4-register-the-connector) has an example.
+
+| Parameter                       | Default value | Description                                                                     |
+|---------------------------------|---------------|---------------------------------------------------------------------------------|
+| registration.platformUrl        | none          | Address of ILM Core with `/api` at the end, required                            |
+| registration.name               | none          | Name of the connector in the platform; required for a version without a name    |
+| registration.versions           | none          | Versions of the interface to register. Set `v1`: an empty list registers `v2`, which this connector does not have |
+| registration.versions[].version | none          | `v1`, required for each entry                                                   |
+| registration.versions[].name    | none          | Name for this version                                                           |
 
 #### Customization parameters
 
