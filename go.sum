@@ -31,10 +31,14 @@ github.com/stretchr/testify v1.8.1 h1:w7B6lhMri9wdJUVmEZPGGhZzrYTPvgJArz7wNPgYKs
 github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o6fzry7u4=
 github.com/weppos/publicsuffix-go v0.15.1-0.20220329081811-9a40b608a236 h1:vMJBP3PQViZsF6cOINtvyMC8ptpLsyJ4EwyFnzuWNxc=
 github.com/weppos/publicsuffix-go v0.15.1-0.20220329081811-9a40b608a236/go.mod h1:HYux0V0Zi04bHNwOHy4cXJVz/TQjYonnF6aoYhj+3QE=
+github.com/weppos/publicsuffix-go v0.50.5-0.20261229162853-c1621e66e4ee h1:wc9zuq4eflm5V+sihZqh274v88NQ/mx+1+zkktuXfH8=
+github.com/weppos/publicsuffix-go v0.50.5-0.20261229162853-c1621e66e4ee/go.mod h1:k6LBE+dtXZT/kVUtuCsH7JltrJi4KJu35a0dTVuZ+ag=
 github.com/zmap/rc2 v0.0.0-20131011165748-24b9757f5521/go.mod h1:3YZ9o3WnatTIZhuOtot4IcUfzoKVjUHqu6WALIyI0nE=
 github.com/zmap/zcertificate v0.0.0-20180516150559-0e3d58b1bac4/go.mod h1:5iU54tB79AMBcySS0R2XIyZBAVmeHranShAFELYx7is=
 github.com/zmap/zcrypto v0.0.0-20220525011035-18446b77d06c h1:XA+7FQBmmu//MI0JikzelbQSPf8kznMaeeyY0yd/da8=
 github.com/zmap/zcrypto v0.0.0-20220525011035-18446b77d06c/go.mod h1:egdRkzUylATvPkWMpebZbXhv0FMEMJGX/ur0D3Csk2s=
+github.com/zmap/zcrypto v0.0.0-20261230025240-b46f012c3c8f h1:6ottJY1NkRVKe4HuEpT4I6wulYtENhePd0uy8ZKJAsI=
+github.com/zmap/zcrypto v0.0.0-20261230025240-b46f012c3c8f/go.mod h1:KXFrb3b0a2nMRFZYSQ6aHx95eIUGiquWY8yvyL92mA4=
 github.com/zmap/zlint/v3 v3.3.1 h1:IrIY2Qd2Wr9ZHhdQ3mszehSydz+x6OROClztMEK+2bU=
 github.com/zmap/zlint/v3 v3.3.1/go.mod h1:fPCW5acxhqw4HU1Vm0t9oFEPo1/uH9hI0sci/Z++hEI=
 go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
