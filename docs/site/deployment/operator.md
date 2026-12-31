@@ -68,19 +68,30 @@ Continue with the [integration guide](../integration-guide.md).
 
 ## Network access
 
-The connector does not authenticate its callers. The operator creates a NetworkPolicy that admits all pods in the namespace of the connector, and the operator itself. If the platform runs in another namespace, also apply the [policy of the Helm guide](helm.md#1-restrict-network-access), with another `metadata.name`, because the operator uses `x509-compliance-provider`, and with this `from`:
+The connector does not authenticate its callers. The operator creates a NetworkPolicy that admits all pods in the namespace of the connector, and the operator itself. If the platform runs in another namespace, also apply this policy:
 
 ```yaml
-- from:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: <PLATFORM_NAMESPACE>
-      podSelector:
-        matchLabels:
-          app.kubernetes.io/name: core
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: x509-compliance-provider-platform    # the operator uses x509-compliance-provider
+  namespace: ilm
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: x509-compliance-provider
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: <PLATFORM_NAMESPACE>
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: core    # platform-core if Helm installed the platform
+      ports:
+        - port: 8080
 ```
-
-The label is `core` if the operator installed the platform, and `platform-core` if its Helm chart did.
 
 If other workloads share the namespace, set `spec.networkPolicy.enabled` to `false` and apply your own policy first. It must admit ILM Core and the operator, whose pods have the label `app.kubernetes.io/name: ilm-operator`.
 

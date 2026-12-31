@@ -1,0 +1,1 @@
+{{ include "chart-lib.connector" (list . "x509-compliance-provider.settings") }}

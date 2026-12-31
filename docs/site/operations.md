@@ -81,4 +81,5 @@ The results stored in the platform do not change with the upgrade. To check the 
 **Helm chart.**
 
 - `replicaCount` now takes effect. Before, `global.replicaCount` always replaced it.
-- The `autoscaling` values are gone. They never created an autoscaler. The chart now always sets the number of replicas, so remove an autoscaler of your own.
+- The `autoscaling` values are gone. They never created an autoscaler. Remove them: with `autoscaling.enabled: true`, the chart does not set the number of replicas, and `replicaCount` has no effect. Without it, the chart always sets the number, so also remove an autoscaler of your own.
+- `nodeSelector`, `tolerations` and `affinity` now take effect. Before, the chart ignored them.
